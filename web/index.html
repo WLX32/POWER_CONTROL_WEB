@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tlibotos-os控制终端</title>
+    <link rel="stylesheet" href="/web/style.css?v=20260608-v203" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <p class="eyebrow">HOST LAN CONTROL</p>
+          <h1>tlibotos-os控制终端</h1>
+          <p id="appVersionText" class="app-version">v--</p>
+        </div>
+        <nav class="nav-tabs" aria-label="页面切换">
+          <button class="nav-tab is-active" data-page="control">控制</button>
+          <button class="nav-tab" data-page="advanced">高级</button>
+          <button class="nav-tab" data-page="tuning">调参</button>
+          <button class="nav-tab" data-page="logs">日志</button>
+        </nav>
+      </header>
+
+      <section id="controlPage" class="page-view">
+        <section class="status-panel">
+          <div class="status-main">
+            <span id="stateBadge" class="state-badge">加载中</span>
+            <h2 id="stateTitle">状态读取中</h2>
+            <p id="stateNote">正在读取宿主机和业务容器状态。</p>
+          </div>
+          <div class="metrics-grid">
+            <div class="status-button-row">
+              <div class="metric metric-button">
+                <span>运行时长</span>
+                <strong id="runtimeText">00:00:00</strong>
+              </div>
+              <div class="metric metric-button">
+                <span>Docker</span>
+                <strong id="dockerText">--</strong>
+              </div>
+            </div>
+            <div class="metric metric-wide">
+              <span>容器实例</span>
+              <strong id="containerText">--</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel control-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>主控操作</h2>
+              <p>启动、停止、收尾和电源动作按固定顺序执行。</p>
+            </div>
+            <button id="refreshButton" class="button secondary">刷新</button>
+          </div>
+          <div class="action-grid">
+            <button class="button power-on" data-action="start">一键启动</button>
+            <button class="button danger-soft" data-action="close-window">一键停止</button>
+            <button class="button danger" data-action="poweroff">一键关机</button>
+            <button class="button secondary" data-action="reboot">重启设备</button>
+          </div>
+        </section>
+
+        <section class="panel receipt-panel is-hidden">
+          <div class="panel-heading">
+            <div>
+              <h2>步骤回执</h2>
+              <p id="updatedAt">尚未更新</p>
+            </div>
+          </div>
+          <pre id="resultView" class="output-box">等待操作...</pre>
+        </section>
+      </section>
+
+      <section id="advancedPage" class="page-view is-hidden">
+        <section class="panel advanced-selector-panel">
+          <div class="advanced-selector-copy">
+            <h2>高级功能</h2>
+            <p>选择要显示的高级操作区域。</p>
+          </div>
+          <label class="advanced-selector-control">
+            <select id="advancedSectionSelect">
+              <option value="modules">模块控制</option>
+              <option value="handeye">手眼标定</option>
+              <option value="container">容器设置</option>
+              <option value="config">配置信息</option>
+              <option value="display">界面显示</option>
+              <option value="maintenance">维护操作</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="module-grid" data-advanced-section="modules">
+          <article class="panel module-panel">
+            <div class="module-header">
+              <div>
+                <h2>小脑控制</h2>
+                <p id="cerebellumPath">scripts/REF/ros_nodes.sh</p>
+              </div>
+              <span id="cerebellumState" class="module-state">--</span>
+            </div>
+            <div class="module-actions">
+              <button class="button power-on" data-module="cerebellum" data-module-action="start">启动小脑</button>
+              <button class="button danger-soft" data-module="cerebellum" data-module-action="stop">停止小脑</button>
+            </div>
+          </article>
+
+          <article class="panel module-panel">
+            <div class="module-header">
+              <div>
+                <h2>大脑控制</h2>
+                <p id="brainPath">scripts/REF/behavior.sh</p>
+              </div>
+              <span id="brainState" class="module-state">--</span>
+            </div>
+            <div class="module-actions">
+              <button class="button power-on" data-module="brain" data-module-action="start">启动大脑</button>
+              <button class="button danger-soft" data-module="brain" data-module-action="stop">停止大脑</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel handeye-panel is-hidden" data-advanced-section="handeye">
+          <div class="panel-heading">
+            <div>
+              <h2>手眼标定</h2>
+              <p>在当前配置容器内启动标定小脑和大脑流程。</p>
+            </div>
+            <button class="button danger-soft" data-handeye-action="stop">停止手眼标定</button>
+          </div>
+          <div class="handeye-actions">
+            <button class="button power-on" data-handeye-action="start-cerebellum">启动手眼标定-小脑</button>
+            <button class="button power-on" data-handeye-action="start-brain">启动标定流程-大脑</button>
+            <button class="button secondary" data-handeye-action="log-cerebellum">查看小脑日志</button>
+            <button class="button secondary" data-handeye-action="log-brain">查看标定日志</button>
+            <button class="button ghost" data-handeye-action="log-report">查看 QC 报告</button>
+          </div>
+          <pre id="handeyeReceipt" class="output-box">等待手眼标定操作。</pre>
+        </section>
+
+        <section class="panel settings-panel is-hidden" data-advanced-section="container">
+          <div>
+            <h2>容器设置</h2>
+            <p>当前目标容器配置。切换后立即生效，无需重启服务。</p>
+          </div>
+          <div class="settings-form">
+            <div class="quick-pick-panel">
+              <label>
+                <span>快速切换容器</span>
+                <select id="containerQuickSelect">
+                  <option value="">请选择容器</option>
+                </select>
+              </label>
+              <div class="inline-actions">
+                <button id="applySelectedContainerButton" class="button secondary">应用选中容器</button>
+                <button id="refreshContainersButton" class="button ghost">刷新容器列表</button>
+              </div>
+              <div>
+                <span>最近使用</span>
+                <div id="recentContainers" class="chip-list"></div>
+              </div>
+            </div>
+            <label>
+              <span>容器名称</span>
+              <input id="containerNameInput" type="text" placeholder="例如 tlibotos-test" />
+            </label>
+            <label>
+              <span>容器内项目路径</span>
+              <input id="containerRepoInput" type="text" placeholder="/root/tlibotos" />
+            </label>
+            <label>
+              <span>容器内 Python</span>
+              <input id="containerPythonInput" type="text" placeholder="python" />
+            </label>
+            <div class="inline-actions">
+              <button id="saveSettingsButton" class="button secondary">应用容器名称</button>
+              <button id="resetSettingsButton" class="button ghost">恢复默认</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel config-panel is-hidden" data-advanced-section="config">
+          <div class="panel-heading">
+            <div>
+              <h2>配置信息</h2>
+              <!-- <p>读取和修改容器内 COFFEE 配置。</p> -->
+              <p>读取和修改容器内 Tlibot 配置。</p>
+            </div>
+            <button id="refreshConfigButton" class="button secondary" type="button">读取配置</button>
+          </div>
+
+          <label class="advanced-selector-control config-selector-control">
+            <span>配置项</span>
+            <select id="configSectionSelect">
+              <option value="ros-domain">ROS2 环境变量</option>
+              <option value="behavior-tree">行为树切换</option>
+              <option value="robot">机器人 SN / MQTT</option>
+              <option value="camera">相机 SN</option>
+              <option value="coffee-drinks">咖啡机饮品 ID</option>
+              <option value="coffee-machine">咖啡机 SN / 地址</option>
+            </select>
+          </label>
+
+          <div class="config-section" data-config-section="ros-domain">
+            <div class="config-readonly-grid">
+              <div>
+                <span>behavior.sh</span>
+                <strong id="rosBehaviorDomain">--</strong>
+              </div>
+              <div>
+                <span>ros_nodes.sh</span>
+                <strong id="rosNodesDomain">--</strong>
+              </div>
+              <div>
+                <span>状态</span>
+                <strong id="rosDomainWarning">--</strong>
+              </div>
+            </div>
+            <div class="settings-form">
+              <label>
+                <span>ROS_DOMAIN_ID</span>
+                <input id="rosDomainInput" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0-232" />
+              </label>
+              <button id="saveRosDomainButton" class="button secondary" type="button">保存 ROS2 环境变量</button>
+            </div>
+          </div>
+
+          <div class="config-section is-hidden" data-config-section="behavior-tree">
+            <div class="settings-form">
+              <label>
+                <span>当前行为树</span>
+                <select id="behaviorTreeSelect">
+                  <option value="RobotB">B：咖啡全流程语音</option>
+                  <option value="RobotC">C：冰激凌全流程</option>
+                  <option value="RobotD">D：新冰激凌全流程</option>
+                  <option value="RobotE">E：啤酒机全流程</option>
+                </select>
+              </label>
+              <button id="saveBehaviorTreeButton" class="button secondary" type="button">保存行为树配置</button>
+            </div>
+          </div>
+
+          <div class="config-section is-hidden" data-config-section="robot">
+            <div class="settings-form">
+              <label>
+                <span>机器人 SN</span>
+                <input id="configRobotSnInput" type="text" placeholder="例如 317525135B300011" />
+              </label>
+              <div class="config-preview">
+                <span id="configRobotCommandTopic">--</span>
+                <span id="configRobotOrderStatusTopic">--</span>
+                <span id="configRobotHeartbeatTopic">--</span>
+              </div>
+              <button id="saveRobotConfigButton" class="button secondary" type="button">保存机器人配置</button>
+            </div>
+          </div>
+
+          <div class="config-section is-hidden" data-config-section="camera">
+            <div class="settings-form">
+              <label>
+                <span>head 相机 SN</span>
+                <input id="configCameraSnInput" type="text" placeholder="例如 344322073128" />
+              </label>
+              <div class="inline-actions">
+                <button id="detectCameraButton" class="button ghost" type="button">检测相机</button>
+                <button id="saveCameraConfigButton" class="button secondary" type="button">保存相机配置</button>
+              </div>
+              <div id="cameraDetectResults" class="chip-list"></div>
+            </div>
+          </div>
+
+          <div class="config-section is-hidden" data-config-section="coffee-drinks">
+            <div id="coffeeDrinkGrid" class="config-grid"></div>
+            <button id="saveCoffeeDrinksButton" class="button secondary" type="button">保存饮品 ID</button>
+          </div>
+
+          <div class="config-section is-hidden" data-config-section="coffee-machine">
+            <div class="settings-form">
+              <label>
+                <span>咖啡机 SN</span>
+                <input id="coffeeMachineSnInput" type="text" placeholder="例如 YM503220756XS" />
+              </label>
+              <label>
+                <span>咖啡机地址</span>
+                <input id="coffeeMachineBaseUrlInput" type="text" placeholder="http://localhost:8050" />
+              </label>
+              <button id="saveCoffeeMachineButton" class="button secondary" type="button">保存咖啡机配置</button>
+            </div>
+          </div>
+
+          <pre id="configReceipt" class="output-box">等待读取配置。</pre>
+        </section>
+
+        <section class="panel is-hidden" data-advanced-section="display">
+          <div class="panel-heading">
+            <div>
+              <h2>界面显示</h2>
+            </div>
+            <label class="toggle-option">
+              <input id="receiptToggle" type="checkbox" />
+              <span>显示回执窗口</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel is-hidden" data-advanced-section="maintenance">
+          <div class="panel-heading">
+            <div>
+              <h2>维护操作</h2>
+              <p>容器共享内存维护。</p>
+            </div>
+            <button class="button secondary" data-action="cleanup-shm">清理共享内存</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="tuningPage" class="page-view is-hidden">
+        <section class="panel tuning-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>动作调参</h2>
+              <p>读取并修改具体动作的 approach_distance 前三个坐标。</p>
+            </div>
+            <div class="inline-actions">
+              <button id="tuningReadButton" class="button secondary">读取当前参数</button>
+              <button id="tuningApplyButton" class="button power-on">应用修改</button>
+            </div>
+          </div>
+
+          <div class="tuning-layout">
+            <div class="tuning-form">
+              <label>
+                <span>设备</span>
+                <select id="tuningModuleSelect"></select>
+              </label>
+              <label>
+                <span>流程阶段</span>
+                <select id="tuningGroupSelect"></select>
+              </label>
+              <label>
+                <span>具体动作</span>
+                <select id="tuningActionSelect"></select>
+              </label>
+              <div class="tuning-meta">
+                <h2 id="tuningTitle">--</h2>
+                <dl>
+                  <div>
+                    <dt>文件位置</dt>
+                    <dd id="tuningFilePath">--</dd>
+                  </div>
+                  <div>
+                    <dt>搜索节点</dt>
+                    <dd id="tuningNodeName">--</dd>
+                  </div>
+                  <div>
+                    <dt>调节参数</dt>
+                    <dd id="tuningParameterName">approach_distance</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div class="tuning-editor">
+              <div id="tuningOffsetPanel" class="tuning-offset">
+                <label>
+                  <span>Δx</span>
+                  <input id="tuningOffsetX" type="text" inputmode="decimal" pattern="-?[0-9]*[.]?[0-9]*" value="0" />
+                </label>
+                <label>
+                  <span>Δy</span>
+                  <input id="tuningOffsetY" type="text" inputmode="decimal" pattern="-?[0-9]*[.]?[0-9]*" value="0" />
+                </label>
+                <label>
+                  <span>Δz</span>
+                  <input id="tuningOffsetZ" type="text" inputmode="decimal" pattern="-?[0-9]*[.]?[0-9]*" value="0" />
+                </label>
+                <button id="tuningOffsetButton" class="button secondary" type="button">应用整体偏移</button>
+              </div>
+              <div id="tuningValueEditor" class="tuning-values"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel receipt-panel is-hidden">
+          <div class="panel-heading">
+            <div>
+              <h2>调参回执</h2>
+              <p>写入前会自动备份容器内原文件。</p>
+            </div>
+          </div>
+          <pre id="tuningReceipt" class="output-box">请选择动作后读取当前参数。</pre>
+        </section>
+      </section>
+
+      <section id="logsPage" class="page-view is-hidden">
+        <section class="panel log-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>系统日志</h2>
+              <p id="logSummary">当前视图：全部</p>
+            </div>
+            <div class="inline-actions">
+              <button id="refreshLogsButton" class="button secondary">刷新当前视图</button>
+              <button id="clearLogsButton" class="button ghost">清空当前视图</button>
+              <button id="exportLogsButton" class="button secondary">导出当前视图</button>
+              <button id="exportFullLogsButton" class="button ghost">导出日志包</button>
+              <button id="exportContainerLogsButton" class="button secondary">导出容器日志</button>
+            </div>
+          </div>
+          <div class="log-tabs" role="tablist">
+            <button class="log-tab is-active" data-log-target="host">宿主机</button>
+          </div>
+          <a id="downloadLink" class="download-link" href="#" hidden>下载最近导出的日志</a>
+          <pre id="logView" class="output-box log-box">等待日志...</pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="/web/api.js?v=20260608-v203"></script>
+    <!-- <script src="/web/app.js?v=20260717-v204"></script> -->
+    <script src="/web/app.js?v=20260717-v205"></script>
+  </body>
+</html>

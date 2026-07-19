@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.deps/
+.venv/
+logs/
+settings.json

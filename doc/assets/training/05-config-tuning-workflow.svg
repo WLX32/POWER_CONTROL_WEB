@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">配置修改和调参工作流</title>
+  <desc id="desc">配置修改和动作调参前先停止业务，读取、修改、保存后重启验证。</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fb}.title{font:700 32px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}.s{font:16px Arial,"Noto Sans CJK SC",sans-serif;fill:#516274}
+      .step{fill:#fff;stroke:#b8c6d3;stroke-width:2}.critical{fill:#fff6e8;stroke:#d39945;stroke-width:3}.write{fill:#eef8f1;stroke:#58a773;stroke-width:3}
+      .h{font:700 21px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}.t{font:17px Arial,"Noto Sans CJK SC",sans-serif;fill:#324558}.small{font:15px Arial,"Noto Sans CJK SC",sans-serif;fill:#516274}
+      .arrow{stroke:#52677a;stroke-width:4;fill:none;marker-end:url(#arrow)}.num{font:700 20px Arial,sans-serif;fill:#fff}.circle{fill:#426d9c}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#52677a"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="680"/>
+  <text x="60" y="62" class="title">配置修改与动作调参标准工作流</text>
+  <text x="60" y="96" class="s">培训重点：写入前自动备份，但现场仍应先停业务、读当前值、小幅修改、重启验证。</text>
+
+  <g transform="translate(70 160)"><rect width="190" height="150" rx="8" class="critical"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">1</text><text x="70" y="42" class="h">先停止</text><text x="28" y="86" class="t">一键停止业务</text><text x="28" y="116" class="small">避免运行中写配置</text></g>
+  <path d="M260 235 L320 235" class="arrow"/>
+  <g transform="translate(330 160)"><rect width="190" height="150" rx="8" class="step"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">2</text><text x="70" y="42" class="h">读取</text><text x="28" y="86" class="t">读取配置/参数</text><text x="28" y="116" class="small">确认当前值</text></g>
+  <path d="M520 235 L580 235" class="arrow"/>
+  <g transform="translate(590 160)"><rect width="190" height="150" rx="8" class="step"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">3</text><text x="70" y="42" class="h">修改</text><text x="28" y="86" class="t">编辑字段</text><text x="28" y="116" class="small">调参只做小幅调整</text></g>
+  <path d="M780 235 L840 235" class="arrow"/>
+  <g transform="translate(850 160)"><rect width="190" height="150" rx="8" class="write"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">4</text><text x="70" y="42" class="h">保存</text><text x="28" y="86" class="t">自动备份原文件</text><text x="28" y="116" class="small">查看回执路径</text></g>
+  <path d="M945 310 C945 375 235 375 235 430" class="arrow"/>
+  <g transform="translate(160 430)"><rect width="240" height="150" rx="8" class="critical"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">5</text><text x="70" y="42" class="h">重启业务</text><text x="28" y="86" class="t">一键启动</text><text x="28" y="116" class="small">让新配置生效</text></g>
+  <path d="M400 505 L500 505" class="arrow"/>
+  <g transform="translate(510 430)"><rect width="240" height="150" rx="8" class="step"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">6</text><text x="70" y="42" class="h">现场验证</text><text x="28" y="86" class="t">观察行为和动作</text><text x="28" y="116" class="small">异常时恢复原值</text></g>
+  <path d="M750 505 L850 505" class="arrow"/>
+  <g transform="translate(860 430)"><rect width="240" height="150" rx="8" class="write"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">7</text><text x="70" y="42" class="h">记录结果</text><text x="28" y="86" class="t">保存参数和日志</text><text x="28" y="116" class="small">便于复盘和交接</text></g>
+</svg>

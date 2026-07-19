@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">一键启动和一键停止流程图</title>
+  <desc id="desc">一键启动和停止的执行顺序以及安全确认点。</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fb}.title{font:700 32px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}.s{font:16px Arial,"Noto Sans CJK SC",sans-serif;fill:#516274}
+      .lane{fill:#fff;stroke:#ccd7e1;stroke-width:2}.start{fill:#eef8f1;stroke:#58a773;stroke-width:2}.stop{fill:#fff0f0;stroke:#c96363;stroke-width:2}.check{fill:#fff8e8;stroke:#d39945;stroke-width:2}
+      .h{font:700 24px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}.t{font:18px Arial,"Noto Sans CJK SC",sans-serif;fill:#324558}.num{font:700 18px Arial,sans-serif;fill:#fff}.dot{fill:#526d8a}.arrow{stroke:#52677a;stroke-width:4;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#52677a"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="680"/>
+  <text x="60" y="62" class="title">一键启动 / 一键停止执行流程</text>
+  <text x="60" y="96" class="s">培训重点：启动按环境检查到业务启动执行，停止先做安全检查再释放资源。</text>
+
+  <rect x="70" y="140" width="500" height="450" rx="12" class="lane"/><text x="105" y="188" class="h">一键启动</text>
+  <g transform="translate(110 230)"><circle cx="18" cy="18" r="18" class="dot"/><text x="13" y="25" class="num">1</text><rect x="55" y="0" width="350" height="48" rx="8" class="check"/><text x="78" y="31" class="t">检查 Docker 和目标容器</text></g>
+  <path d="M128 278 L128 314" class="arrow"/>
+  <g transform="translate(110 320)"><circle cx="18" cy="18" r="18" class="dot"/><text x="13" y="25" class="num">2</text><rect x="55" y="0" width="350" height="48" rx="8" class="check"/><text x="78" y="31" class="t">检查音频和显示权限</text></g>
+  <path d="M128 368 L128 404" class="arrow"/>
+  <g transform="translate(110 410)"><circle cx="18" cy="18" r="18" class="dot"/><text x="13" y="25" class="num">3</text><rect x="55" y="0" width="350" height="48" rx="8" class="start"/><text x="78" y="31" class="t">启动小脑 ros_nodes.sh</text></g>
+  <path d="M128 458 L128 494" class="arrow"/>
+  <g transform="translate(110 500)"><circle cx="18" cy="18" r="18" class="dot"/><text x="13" y="25" class="num">4</text><rect x="55" y="0" width="350" height="48" rx="8" class="start"/><text x="78" y="31" class="t">启动大脑 behavior.sh</text></g>
+
+  <rect x="630" y="140" width="500" height="450" rx="12" class="lane"/><text x="665" y="188" class="h">一键停止</text>
+  <g transform="translate(670 230)"><circle cx="18" cy="18" r="18" class="dot"/><text x="13" y="25" class="num">1</text><rect x="55" y="0" width="350" height="48" rx="8" class="check"/><text x="78" y="31" class="t">检查机械臂任务状态</text></g>
+  <path d="M688 278 L688 314" class="arrow"/>
+  <g transform="translate(670 320)"><circle cx="18" cy="18" r="18" class="dot"/><text x="13" y="25" class="num">2</text><rect x="55" y="0" width="350" height="48" rx="8" class="stop"/><text x="78" y="31" class="t">停止大脑</text></g>
+  <path d="M688 368 L688 404" class="arrow"/>
+  <g transform="translate(670 410)"><circle cx="18" cy="18" r="18" class="dot"/><text x="13" y="25" class="num">3</text><rect x="55" y="0" width="350" height="48" rx="8" class="stop"/><text x="78" y="31" class="t">停止小脑</text></g>
+  <path d="M688 458 L688 494" class="arrow"/>
+  <g transform="translate(670 500)"><circle cx="18" cy="18" r="18" class="dot"/><text x="13" y="25" class="num">4</text><rect x="55" y="0" width="350" height="48" rx="8" class="check"/><text x="78" y="31" class="t">清理残留进程和资源</text></g>
+</svg>

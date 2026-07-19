@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">页面功能地图</title>
+  <desc id="desc">控制、高级、调参、日志四个页面的功能划分。</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fb}.title{font:700 32px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}.s{font:16px Arial,"Noto Sans CJK SC",sans-serif;fill:#516274}
+      .shell{fill:#fff;stroke:#ccd7e1;stroke-width:2}.tab{fill:#e9eef4}.active{fill:#426d9c}.tabtext{font:700 17px Arial,"Noto Sans CJK SC",sans-serif;fill:#25384a}.activetext{font:700 17px Arial,"Noto Sans CJK SC",sans-serif;fill:#fff}
+      .card{fill:#fff;stroke:#b8c6d3;stroke-width:2}.h{font:700 23px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}.t{font:17px Arial,"Noto Sans CJK SC",sans-serif;fill:#33485c}
+      .pill{fill:#eef6ff;stroke:#8ab4df;stroke-width:1.5}.warn{fill:#fff6e8;stroke:#d39945;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="680"/>
+  <text x="60" y="62" class="title">H5 控制台页面功能地图</text>
+  <text x="60" y="96" class="s">培训重点：先看状态，再按页面进入对应操作区。</text>
+  <rect x="70" y="135" width="1060" height="470" rx="12" class="shell"/>
+  <rect x="70" y="135" width="1060" height="70" rx="12" fill="#f1f5f9"/>
+  <rect x="110" y="160" width="120" height="34" rx="6" class="active"/><text x="152" y="183" class="activetext">控制</text>
+  <rect x="245" y="160" width="120" height="34" rx="6" class="tab"/><text x="287" y="183" class="tabtext">高级</text>
+  <rect x="380" y="160" width="120" height="34" rx="6" class="tab"/><text x="422" y="183" class="tabtext">调参</text>
+  <rect x="515" y="160" width="120" height="34" rx="6" class="tab"/><text x="557" y="183" class="tabtext">日志</text>
+
+  <g transform="translate(105 250)">
+    <rect width="235" height="250" rx="8" class="card"/><text x="28" y="46" class="h">控制</text>
+    <rect x="28" y="72" width="178" height="34" rx="17" class="pill"/><text x="45" y="95" class="t">一键启动</text>
+    <rect x="28" y="118" width="178" height="34" rx="17" class="pill"/><text x="45" y="141" class="t">一键停止</text>
+    <rect x="28" y="164" width="178" height="34" rx="17" class="warn"/><text x="45" y="187" class="t">关机 / 重启</text>
+    <text x="28" y="225" class="s">整机级日常操作入口</text>
+  </g>
+  <g transform="translate(365 250)">
+    <rect width="235" height="250" rx="8" class="card"/><text x="28" y="46" class="h">高级</text>
+    <text x="28" y="86" class="t">模块控制</text><text x="28" y="120" class="t">手眼标定</text><text x="28" y="154" class="t">容器设置</text><text x="28" y="188" class="t">配置信息</text><text x="28" y="222" class="t">维护操作</text>
+  </g>
+  <g transform="translate(625 250)">
+    <rect width="235" height="250" rx="8" class="card"/><text x="28" y="46" class="h">调参</text>
+    <text x="28" y="88" class="t">选择设备</text><text x="28" y="122" class="t">选择流程阶段</text><text x="28" y="156" class="t">选择具体动作</text><text x="28" y="190" class="t">读取 / 修改 / 写入</text>
+    <text x="28" y="225" class="s">自动备份原始配置</text>
+  </g>
+  <g transform="translate(885 250)">
+    <rect width="235" height="250" rx="8" class="card"/><text x="28" y="46" class="h">日志</text>
+    <text x="28" y="88" class="t">刷新当前视图</text><text x="28" y="122" class="t">清空日志</text><text x="28" y="156" class="t">导出当前日志</text><text x="28" y="190" class="t">导出日志包</text>
+    <text x="28" y="225" class="s">问题复盘和研发排查</text>
+  </g>
+</svg>

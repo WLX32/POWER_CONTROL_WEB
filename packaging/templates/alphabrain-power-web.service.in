@@ -1,0 +1,22 @@
+[Unit]
+Description=AlphaBrain Host Power Web
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@RUN_USER@
+Group=@RUN_GROUP@
+WorkingDirectory=@INSTALL_DIR@
+Environment=HOME=@RUN_HOME@
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=ALPHABRAIN_POWER_WEB_HOST=@HOST@
+Environment=ALPHABRAIN_POWER_WEB_PORT=@PORT@
+Environment=ALPHABRAIN_POWER_WEB_LOG_DIR=@INSTALL_DIR@/logs
+Environment=ALPHABRAIN_POWER_WEB_SETTINGS_PATH=@INSTALL_DIR@/runtime/settings.json
+ExecStart=/bin/bash -lc 'cd @INSTALL_DIR@; set -a; if [ -f ./power_control_web.env ]; then source ./power_control_web.env; fi; set +a; exec @INSTALL_DIR@/.venv/bin/python ./host_web_api.py'
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

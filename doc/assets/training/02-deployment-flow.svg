@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">部署流程图</title>
+  <desc id="desc">从准备部署包到打开网页的 systemd 部署流程。</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fb}.title{font:700 32px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}
+      .s{font:16px Arial,"Noto Sans CJK SC",sans-serif;fill:#516274}.h{font:700 21px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}
+      .t{font:17px Arial,"Noto Sans CJK SC",sans-serif;fill:#324558}.step{fill:#fff;stroke:#b8c6d3;stroke-width:2}.ok{fill:#edf8f1;stroke:#58a773;stroke-width:3}
+      .num{font:700 20px Arial,sans-serif;fill:#fff}.circle{fill:#426d9c}.arrow{stroke:#52677a;stroke-width:4;fill:none;marker-end:url(#arrow)}
+      .cmd{font:16px "DejaVu Sans Mono",Consolas,monospace;fill:#26384a}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M2,2 L10,6 L2,10 Z" fill="#52677a"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="680"/>
+  <text x="60" y="62" class="title">systemd 部署流程</text>
+  <text x="60" y="96" class="s">培训重点：先确认容器，再安装服务，最后用状态和网页验证。</text>
+
+  <g transform="translate(70 150)">
+    <rect width="300" height="135" rx="8" class="step"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">1</text>
+    <text x="70" y="42" class="h">准备部署包</text><text x="34" y="82" class="t">解压 zip 或 git clone</text><text x="34" y="112" class="cmd">cd power_control_web</text>
+  </g>
+  <path d="M370 218 L450 218" class="arrow"/>
+  <g transform="translate(460 150)">
+    <rect width="300" height="135" rx="8" class="step"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">2</text>
+    <text x="70" y="42" class="h">修改默认容器</text><text x="34" y="82" class="t">编辑 power_control_web.env</text><text x="34" y="112" class="cmd">ALPHABRAIN_CONTAINER_NAME</text>
+  </g>
+  <path d="M760 218 L840 218" class="arrow"/>
+  <g transform="translate(850 150)">
+    <rect width="300" height="135" rx="8" class="step"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">3</text>
+    <text x="70" y="42" class="h">一键安装</text><text x="34" y="82" class="cmd">sudo ./install_systemd_service.sh</text><text x="34" y="112" class="t">同步到 /opt/alphabrain</text>
+  </g>
+  <path d="M1000 285 C1000 350 200 350 200 400" class="arrow"/>
+  <g transform="translate(70 400)">
+    <rect width="300" height="135" rx="8" class="step"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">4</text>
+    <text x="70" y="42" class="h">检查服务</text><text x="34" y="82" class="cmd">systemctl status</text><text x="34" y="112" class="cmd">journalctl -u ... -f</text>
+  </g>
+  <path d="M370 468 L450 468" class="arrow"/>
+  <g transform="translate(460 400)">
+    <rect width="300" height="135" rx="8" class="step"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">5</text>
+    <text x="70" y="42" class="h">打开网页</text><text x="34" y="82" class="cmd">http://宿主机IP:18083/</text><text x="34" y="112" class="t">局域网浏览器访问</text>
+  </g>
+  <path d="M760 468 L840 468" class="arrow"/>
+  <g transform="translate(850 400)">
+    <rect width="300" height="135" rx="8" class="ok"/><circle cx="34" cy="34" r="20" class="circle"/><text x="28" y="41" class="num">6</text>
+    <text x="70" y="42" class="h">完成验收</text><text x="34" y="82" class="t">版本、Docker、容器状态正常</text><text x="34" y="112" class="t">可读取配置和日志</text>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">AlphaBrain H5 控制台系统架构图</title>
+  <desc id="desc">浏览器访问宿主机 Web 服务，Web 服务调用 Docker、systemd、音频和显示命令控制业务容器。</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fb}
+      .panel{fill:#ffffff;stroke:#d8e0e8;stroke-width:2}
+      .box{fill:#fdfefe;stroke:#9fb1c1;stroke-width:2}
+      .host{fill:#eef6ff;stroke:#5c8fc7;stroke-width:3}
+      .container{fill:#f2fbf5;stroke:#58a773;stroke-width:3}
+      .warn{fill:#fff6e8;stroke:#d39945;stroke-width:2}
+      .title{font:700 32px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}
+      .h{font:700 24px Arial,"Noto Sans CJK SC",sans-serif;fill:#1d2b3a}
+      .t{font:18px Arial,"Noto Sans CJK SC",sans-serif;fill:#324558}
+      .s{font:16px Arial,"Noto Sans CJK SC",sans-serif;fill:#516274}
+      .arrow{stroke:#52677a;stroke-width:4;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#8a9bad;stroke-width:3;fill:none;stroke-dasharray:8 8;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#52677a"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="680"/>
+  <text x="60" y="62" class="title">AlphaBrain 宿主机 H5 控制台系统架构</text>
+  <text x="60" y="96" class="s">培训重点：网页只负责发起操作，真正控制动作发生在真实宿主机和业务容器内。</text>
+
+  <rect x="60" y="150" width="260" height="150" rx="8" class="box"/>
+  <text x="92" y="205" class="h">浏览器终端</text>
+  <text x="92" y="242" class="t">手机 / 平板 / 电脑</text>
+  <text x="92" y="272" class="s">访问 http://宿主机IP:18083</text>
+
+  <rect x="420" y="120" width="680" height="470" rx="12" class="host"/>
+  <text x="454" y="168" class="h">真实机器人宿主机</text>
+  <text x="454" y="200" class="s">Ubuntu + Docker + systemd + 音频/显示环境</text>
+
+  <rect x="470" y="235" width="250" height="130" rx="8" class="box"/>
+  <text x="500" y="288" class="h">FastAPI Web 服务</text>
+  <text x="500" y="324" class="s">host_web_api.py</text>
+  <text x="500" y="350" class="s">端口 18083</text>
+
+  <rect x="800" y="235" width="240" height="130" rx="8" class="box"/>
+  <text x="836" y="288" class="h">宿主机命令</text>
+  <text x="836" y="324" class="s">docker / systemctl</text>
+  <text x="836" y="350" class="s">xhost / pactl</text>
+
+  <rect x="520" y="420" width="470" height="120" rx="8" class="container"/>
+  <text x="552" y="468" class="h">AlphaBrain 业务容器</text>
+  <text x="552" y="505" class="s">/root/AlphaBrainSystem</text>
+  <text x="552" y="532" class="s">小脑 ros_nodes.sh / 大脑 behavior.sh / COFFEE 配置</text>
+
+  <path d="M320 225 C360 225 375 300 420 300" class="arrow"/>
+  <text x="333" y="207" class="s">HTTP API</text>
+  <path d="M720 300 L800 300" class="arrow"/>
+  <path d="M920 365 C920 402 875 420 830 420" class="arrow"/>
+  <path d="M595 365 L650 420" class="dash"/>
+
+  <rect x="60" y="450" width="310" height="110" rx="8" class="warn"/>
+  <text x="92" y="496" class="h">安全边界</text>
+  <text x="92" y="532" class="s">不能部署在普通业务容器中</text>
+  <text x="92" y="558" class="s">关机、重启、调参前确认现场安全</text>
+</svg>
