@@ -3590,6 +3590,16 @@ PY
         return payload
 
     def prepare_container_audio(self) -> dict[str, Any]:
+        if os.environ.get("ALPHABRAIN_SKIP_CONTAINER_AUDIO", "").strip().lower() in {"1", "true", "yes", "on"}:
+            payload = {
+                "ok": True,
+                "skipped": True,
+                "reason": "container_audio_skipped",
+                "message": "已跳过容器音频初始化",
+            }
+            self.log(payload["message"], action="audio.prepare-container", details=payload)
+            return payload
+
         device_sync = self.sync_container_alsa_devices()
         audio_script = os.environ.get("ALPHABRAIN_CONTAINER_AUDIO_SCRIPT", "/root/sdk_3328/aiui_node/audio.sh")
         command = (
